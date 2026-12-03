@@ -1,0 +1,21 @@
+loyalty-member-pipeline/
+├── .gitignore
+├── README.md                          # Project documentation, architecture, and demo runbook
+├── requirements.txt                   # Python dependencies (pandas, openpyxl, pytest)
+├── data/
+│   └── raw/
+│       ├── AUS.xlsx                   # Raw assessment input file (contains planted DQ anomalies)
+│       └── AUS.csv                    # Converted CSV staged for Snowflake COPY INTO
+├── sql/
+│   ├── 00_pipeline_guide.sql          # Comprehensive script-by-script SQL walkthrough & audit queries
+│   ├── 01_setup_and_ddl.sql           # Warehouse, database, schema, stage, and table DDLs
+│   ├── 02_ingest_raw.sql              # CSV file format and COPY INTO raw landing table
+│   ├── 03_load_staging.sql            # Date parsing, AGE calculation, and STALE_MEMBER derivation
+│   ├── 04_country_split.sql           # Latest-record-wins MERGE and cross-country DELETE cleanup
+│   ├── 05_json_redemptions.sql        # VARIANT ingestion, LATERAL FLATTEN, and unified join view
+│   └── 06_data_validations.sql        # Data quality rule evaluation, quarantine load, and uniqueness checks
+├── src/
+│   └── prepare_data.py                # Converts Excel workbooks (.xlsx) to Snowflake-ready CSVs
+└── tests/
+    ├── test_country_move.sql          # Integration test verifying cross-country member relocation
+    └── test_pipeline.py               # Automated pytest unit tests for business rules and edge cases
